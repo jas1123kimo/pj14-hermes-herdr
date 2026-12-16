@@ -1,0 +1,30 @@
+{
+  "mode": "conflict",
+  "herdr": false,
+  "status": "HOLD",
+  "workers": {
+    "ticks": {
+      "role": "ticks",
+      "prompt": "Calculate whole timer ticks, rounding up. Return ONLY plain JSON {\"program\":integer,\"erase\":integer}. Use no tools.\nSIM-B / R2 (fictional host exercise)\nMaximum page program time: 1.25 ms\nMaximum block erase time: 4.01 ms\nTimer resolution: 20 us/tick. Round each timeout up to the next whole tick\nif fractional. Use exact values when divisible. No additional margin.\n",
+      "raw": "{\"program\":62,\"erase\":200}",
+      "values": {
+        "program": 62,
+        "erase": 200
+      }
+    },
+    "us": {
+      "role": "us",
+      "prompt": "Extract the exact times in microseconds BEFORE rounding. Return ONLY plain JSON {\"program\":integer,\"erase\":integer}. Use no tools.\nSIM-B / R2 (fictional host exercise)\nMaximum page program time: 1.25 ms\nMaximum block erase time: 4.01 ms\nTimer resolution: 20 us/tick. Round each timeout up to the next whole tick\nif fractional. Use exact values when divisible. No additional margin.\n",
+      "raw": "{\"program\":1250,\"erase\":4010}",
+      "values": {
+        "program": 1250,
+        "erase": 4010
+      }
+    }
+  },
+  "expected_ticks": {
+    "program": 63,
+    "erase": 201
+  },
+  "error": "DISAGREE: {'program': 62, 'erase': 200} vs {'program': 63, 'erase': 201}"
+}
